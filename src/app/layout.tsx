@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/header";
 import { SiteFooter } from "@/components/site";
 import { ViewBeacon } from "@/components/view-beacon";
-import { resolveOrigin, siteDescription, siteName } from "@/lib/site";
+import { absoluteUrl, resolveOrigin, siteDescription, siteName } from "@/lib/site";
 import "./globals.css";
 
 const origin = resolveOrigin();
 
 export const metadata: Metadata = {
-  metadataBase: origin ? new URL(origin) : undefined,
+  metadataBase: origin ? new URL(`${origin}/`) : undefined,
   title: {
     default: "Chalk Line — job-site notes for framers and carpenters",
     template: "%s · Chalk Line",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Chalk Line — job-site notes for framers and carpenters",
     description: siteDescription,
     locale: "en_US",
-    ...(origin ? { url: origin } : {}),
+    ...(origin ? { url: absoluteUrl("/") } : {}),
   },
   twitter: {
     card: "summary",

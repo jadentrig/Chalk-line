@@ -33,4 +33,4 @@ Check the folder before you build:
 npm run check
 ```
 
-Then `npm run build`. The home page, sitemap, and pageview allowlist pick up the new file automatically.
+Then `npm run build`. The home page and sitemap pick up the new file on the next deploy to GitHub Pages.

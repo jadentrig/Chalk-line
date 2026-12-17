@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
+import { SITE_BASE_PATH } from "./src/lib/site";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@electric-sql/pglite", "pg"],
+  output: "export",
+  basePath: SITE_BASE_PATH,
+  trailingSlash: true,
+  images: { unoptimized: true },
   poweredByHeader: false,
   reactStrictMode: true,
 };

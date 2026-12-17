@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Canonical, JsonLd } from "@/components/site";
 import { getArticles } from "@/lib/articles";
-import { formatDate, resolveOrigin, siteDescription, siteName } from "@/lib/site";
+import { absoluteUrl, formatDate, resolveOrigin, siteDescription, siteName } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -13,7 +13,7 @@ export default async function HomePage() {
     "@type": "WebSite",
     name: siteName,
     description: siteDescription,
-    ...(origin ? { url: origin } : {}),
+    ...(origin ? { url: absoluteUrl("/") } : {}),
   };
 
   return (

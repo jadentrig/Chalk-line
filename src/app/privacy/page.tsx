@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Canonical } from "@/components/site";
+import { counterGetUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "Chalk Line counts pageviews on its own server. It does not store IP addresses, names, or full user agents.",
+    "Chalk Line counts page loads with a public counter. It does not run its own server and it does not store names.",
 };
 
 export const dynamic = "force-static";
@@ -15,46 +16,34 @@ export default function PrivacyPage() {
       <Canonical path="/privacy" />
       <h1>Privacy</h1>
       <p>
-        Chalk Line is a content site with its own pageview counter. There is no third-party analytics
-        account, no advertising pixel, and no sale of visitor data.
+        Chalk Line is a static site on GitHub Pages. There is no account, no comment box, and no server of
+        ours that can store a visit. There is no advertising pixel.
       </p>
-      <h2>What a pageview stores</h2>
-      <p>When your browser runs the small first-party script on a public page, the server may store:</p>
+      <h2>The page-load tally</h2>
+      <p>
+        When a public page loads in a normal browser, the page asks{" "}
+        <a href="https://abacus.jasoncameron.dev">abacus.jasoncameron.dev</a> to add one to a public counter.
+        That request is how the tally works, because a static host cannot write a database. We do not receive
+        the request and we do not store an IP address, a name, or a user agent. The counter operator can see
+        a normal web request, which includes an IP address, on their side. We do not get that log.
+      </p>
+      <p>The counter stores a number under a public name. It does not store the path of the referring site.</p>
       <ul>
-        <li>the time of the view, and the UTC date</li>
-        <li>the path only, such as <code>/about</code>, with the query string removed</li>
-        <li>the referring site’s domain, such as <code>reddit.com</code>, not the full URL</li>
-        <li>a coarse device type: mobile, tablet, or desktop</li>
-        <li>a two-letter country code, only if the host already provides one on the request</li>
-        <li>
-          a hash of a random visitor id, so the stats can count distinct browsers without storing a name
-        </li>
-      </ul>
-      <h2>What is not stored</h2>
-      <ul>
-        <li>IP addresses</li>
-        <li>your name, email, or account</li>
-        <li>the full user-agent string</li>
-        <li>the full referring URL, which can contain search terms or tracking codes</li>
-        <li>anything you type, because the public pages have no account and no comment box</li>
+        <li>the home page and each note have their own number</li>
+        <li>one extra number, <code>all</code>, adds those page loads together</li>
+        <li>a second load of the same page in the same tab does not add again</li>
+        <li>this privacy page is counted; the visits page is not</li>
       </ul>
       <p>
-        The random visitor id lives in a first-party cookie named <code>cl_vid</code>. It is an HTTP-only
-        cookie, so page scripts cannot read it. It is not tied to your name. Blocking cookies means each
-        visit can look like a new browser in the unique-visitor count. The cookie lasts about 400 days.
+        The totals are public. Anyone can open{" "}
+        <a href={counterGetUrl()}>{counterGetUrl()}</a> and read them. Anyone who can guess that address can
+        also add to the number, so it is a rough tally, not a private analytics account.
       </p>
+      <h2>What this site itself keeps</h2>
       <p>
-        Browsers that do not run the script are not counted. The stats page itself is not counted.
+        GitHub Pages serves the files. GitHub has its own logs as the host. This project does not copy those
+        logs, and it does not set a cookie.
       </p>
-      <h2>The private stats page</h2>
-      <p>
-        Aggregate counts are shown on a private stats page. Opening it sets a separate cookie,
-        <code> cl_stats</code>, after a generated token is checked on the server. That cookie is the session
-        for the dashboard. It is not set for ordinary reading. The stats page is not linked from the public
-        notes.
-      </p>
-      <h2>How long views are kept</h2>
-      <p>Pageview rows older than 400 days are deleted. Unlock attempts on the stats page are kept only briefly and do not include an IP address or the token you typed.</p>
       <p>This page was last updated on December 17, 2026.</p>
     </main>
   );

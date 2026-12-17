@@ -1,3 +1,5 @@
+import { sitePath } from "@/lib/site";
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -30,8 +32,9 @@ function renderInline(source: string): string {
     const safe = safeHref(decoded);
     if (!safe) return label;
     const external = safe.startsWith("http://") || safe.startsWith("https://");
+    const linked = external ? safe : sitePath(safe);
     const attrs = external ? ' rel="noopener noreferrer" target="_blank"' : "";
-    return `<a href="${escapeHtml(safe)}"${attrs}>${label}</a>`;
+    return `<a href="${escapeHtml(linked)}"${attrs}>${label}</a>`;
   });
 
   text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");

@@ -3,6 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+function normalize(value: string): string {
+  if (!value || value === "/") return "/";
+  return value.replace(/\/$/, "");
+}
+
 const links = [
   ["/", "Notes"],
   ["/about", "About"],
@@ -21,7 +26,7 @@ export function SiteHeader() {
         </Link>
         <nav className="nav" aria-label="Primary">
           {links.map(([href, label]) => {
-            const current = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+            const current = normalize(pathname ?? "") === normalize(href);
             return (
               <Link key={href} href={href} aria-current={current ? "page" : undefined}>
                 {label}

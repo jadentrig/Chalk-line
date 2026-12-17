@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Canonical } from "@/components/site";
 
 export const metadata: Metadata = {
@@ -32,12 +33,12 @@ export default function AboutPage() {
       </p>
       <p>
         There are no affiliate links yet. If that changes, the{" "}
-        <a href="/disclosure">affiliate disclosure</a> will say so on the same day, and any commission link
-        will be marked. Recommendations are not paid placements.
+        <Link href="/disclosure">affiliate disclosure</Link> will say so on the same day, and any commission
+        link will be marked. Recommendations are not paid placements.
       </p>
       <p>
-        The site keeps its own pageview counts. It does not use a third-party analytics account. What is
-        stored, and what is not, is on the <a href="/privacy">privacy page</a>.
+        Page loads are counted with a public tally because this host cannot run a private one. What that
+        request includes is on the <Link href="/privacy">privacy page</Link>.
       </p>
     </main>
   );
