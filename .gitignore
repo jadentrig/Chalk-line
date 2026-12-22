@@ -1,0 +1,9 @@
+node_modules
+.next
+.pglite
+.env
+.env.*
+!.env.example
+out
+*.log
+tsconfig.tsbuildinfo
