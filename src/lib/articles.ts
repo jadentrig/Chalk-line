@@ -110,6 +110,7 @@ export function publicPaths(articles: Article[]): string[] {
     "/calculators/stair-stringer",
     "/calculators/roof-pitch-rafter",
     "/calculators/miter-bevel",
+    "/calculators/siding-rip-reveal",
     "/angle-pack",
     "/about",
     "/privacy",

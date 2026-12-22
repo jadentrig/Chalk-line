@@ -161,3 +161,96 @@ export const PITCH_TABLE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 2
   rise,
   degrees: pitchAngleDeg(rise, 12),
 }));
+
+export type SidingInput = {
+  wallInches: number;
+  boardWidthIn: number;
+  revealIn: number;
+  lap: boolean;
+};
+
+export type StoryMark = {
+  course: number;
+  visibleIn: number;
+  cumulativeIn: number;
+  cutWidthIn: number;
+};
+
+const SLIVER = 1 / 32;
+
+export function sidingLayout(input: SidingInput) {
+  const { wallInches, boardWidthIn, revealIn, lap } = input;
+  if (!(wallInches > 0) || !(boardWidthIn > 0) || !(revealIn > 0)) {
+    throw new Error("Wall height, board width, and reveal must be greater than zero.");
+  }
+  if (lap && revealIn > boardWidthIn + 1e-9) {
+    throw new Error("On lap siding, the reveal cannot be wider than the board.");
+  }
+  const overlapIn = boardWidthIn - revealIn;
+  const fullCourses = Math.floor((wallInches + 1e-9) / revealIn);
+  const covered = fullCourses * revealIn;
+  const remainder = wallInches - covered;
+  const hasRip = remainder > SLIVER;
+  const visibleRipIn = hasRip ? remainder : 0;
+  const totalCourses = hasRip ? fullCourses + 1 : Math.max(fullCourses, 1);
+  const topCutWidthIn = hasRip ? visibleRipIn + (lap && overlapIn > 0 ? overlapIn : 0) : boardWidthIn;
+  const lapWarning = lap && overlapIn < 1;
+
+  const adjustedCourses = Math.max(1, Math.ceil((wallInches - 1e-9) / revealIn));
+  const adjustedRevealIn = wallInches / adjustedCourses;
+  const adjustedOverlapIn = boardWidthIn - adjustedRevealIn;
+  const adjustedLapWarning = lap && adjustedOverlapIn < 1;
+  const adjustedFitsBoard = adjustedRevealIn <= boardWidthIn + 1e-9;
+
+  let balancedBottomIn = 0;
+  let balancedTopIn = 0;
+  let balancedPossible = false;
+  if (hasRip && totalCourses >= 2) {
+    const middle = (totalCourses - 2) * revealIn;
+    const leftover = wallInches - middle;
+    if (leftover > SLIVER && leftover / 2 <= revealIn + 1e-9) {
+      balancedPossible = true;
+      balancedBottomIn = leftover / 2;
+      balancedTopIn = leftover / 2;
+    }
+  }
+
+  const story: StoryMark[] = [];
+  let cumulative = 0;
+  for (let course = 1; course <= totalCourses; course += 1) {
+    const last = course === totalCourses;
+    const visibleIn = last && hasRip ? visibleRipIn : revealIn;
+    cumulative += visibleIn;
+    const cutWidthIn =
+      lap && overlapIn > 0 && !(last && !hasRip)
+        ? Math.min(boardWidthIn, visibleIn + overlapIn)
+        : last && hasRip
+          ? visibleIn
+          : boardWidthIn;
+    story.push({ course, visibleIn, cumulativeIn: cumulative, cutWidthIn });
+  }
+  if (story.length) story[story.length - 1].cumulativeIn = wallInches;
+
+  return {
+    overlapIn,
+    fullCourses: hasRip ? fullCourses : totalCourses,
+    totalCourses,
+    coveredByFullCoursesIn: hasRip ? covered : wallInches,
+    visibleRipIn,
+    topCutWidthIn,
+    lapWarning,
+    adjustedCourses,
+    adjustedRevealIn,
+    adjustedOverlapIn,
+    adjustedLapWarning,
+    adjustedFitsBoard,
+    balancedPossible,
+    balancedBottomIn,
+    balancedTopIn,
+    balancedBottomCutIn: balancedPossible
+      ? balancedBottomIn + (lap && overlapIn > 0 ? overlapIn : 0)
+      : 0,
+    balancedTopCutIn: balancedPossible ? balancedTopIn + (lap && overlapIn > 0 ? overlapIn : 0) : 0,
+    story,
+  };
+}

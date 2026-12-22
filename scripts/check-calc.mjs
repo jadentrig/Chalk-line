@@ -6,6 +6,7 @@ import {
   pitchAngleDeg,
   roofRafter,
   round,
+  sidingLayout,
   stairStringer,
   studTakeoff,
   tapeAngle,
@@ -81,6 +82,47 @@ near(studs.totalBoardFeet, studBf + plateBf, 0.0001, "board feet");
 if (formatFeetInchesSixteenths(60) !== "5'-0\"") errors.push(`format 60: ${formatFeetInchesSixteenths(60)}`);
 if (formatFeetInchesSixteenths(10.5) !== '10 1/2"') errors.push(`format 10.5: ${formatFeetInchesSixteenths(10.5)}`);
 if (formatFeetInchesSixteenths(10.0625) !== '10 1/16"') errors.push(`format sixteenth: ${formatFeetInchesSixteenths(10.0625)}`);
+
+const siding = sidingLayout({ wallInches: 96, boardWidthIn: 8.25, revealIn: 7, lap: true });
+near(siding.overlapIn, 1.25, 0.0001, "lap overlap");
+if (siding.fullCourses !== 13) errors.push(`full courses ${siding.fullCourses}`);
+near(siding.coveredByFullCoursesIn, 91, 0.0001, "full course coverage");
+if (siding.totalCourses !== 14) errors.push(`total courses ${siding.totalCourses}`);
+near(siding.visibleRipIn, 5, 0.0001, "top visible rip");
+near(siding.topCutWidthIn, 6.25, 0.0001, "top cut width");
+near(siding.adjustedRevealIn, 96 / 14, 0.0001, "adjusted reveal");
+if (formatFeetInchesSixteenths(siding.adjustedRevealIn) !== '6 7/8"') {
+  errors.push(`adjusted reveal format ${formatFeetInchesSixteenths(siding.adjustedRevealIn)}`);
+}
+near(siding.balancedBottomIn, 6, 0.0001, "balanced bottom rip");
+near(siding.balancedTopIn, 6, 0.0001, "balanced top rip");
+near(siding.balancedTopCutIn, 7.25, 0.0001, "balanced top cut");
+if (siding.story.length !== 14) errors.push(`story rows ${siding.story.length}`);
+near(siding.story[12].cumulativeIn, 91, 0.0001, "story mark at course 13");
+near(siding.story[13].cumulativeIn, 96, 0.0001, "story mark at top");
+if (siding.lapWarning) errors.push("1.25 inch lap should not warn");
+const thinLap = sidingLayout({ wallInches: 96, boardWidthIn: 8.25, revealIn: 7.5, lap: true });
+if (!thinLap.lapWarning) errors.push("lap under 1 inch should warn");
+near(siding.adjustedOverlapIn, 8.25 - 96 / 14, 0.0001, "adjusted overlap");
+if (siding.adjustedLapWarning) errors.push("adjusted 1.39 inch lap should not warn");
+near(siding.balancedBottomCutIn, 7.25, 0.0001, "balanced bottom cut");
+near(siding.story[0].cutWidthIn, 8.25, 0.0001, "first course cut width");
+near(siding.story[13].cutWidthIn, 6.25, 0.0001, "ripped course cut width");
+const evenWall = sidingLayout({ wallInches: 98, boardWidthIn: 8.25, revealIn: 7, lap: true });
+if (evenWall.totalCourses !== 14 || evenWall.visibleRipIn !== 0) {
+  errors.push(`even wall should land on 14 full courses, got ${evenWall.totalCourses} rip ${evenWall.visibleRipIn}`);
+}
+if (evenWall.balancedPossible) errors.push("even wall should not need a balanced rip");
+let wideRevealRejected = false;
+try {
+  sidingLayout({ wallInches: 96, boardWidthIn: 8.25, revealIn: 9, lap: true });
+} catch {
+  wideRevealRejected = true;
+}
+if (!wideRevealRejected) errors.push("lap reveal wider than the board should be rejected");
+const gapBoards = sidingLayout({ wallInches: 96, boardWidthIn: 5.5, revealIn: 5.75, lap: false });
+near(gapBoards.overlapIn, -0.25, 0.0001, "nickel gap");
+if (gapBoards.lapWarning) errors.push("gap boards should not use the lap warning");
 
 function toDegCheck(radians) {
   return (radians * 180) / Math.PI;

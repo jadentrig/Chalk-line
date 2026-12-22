@@ -6,7 +6,7 @@ import { absoluteUrl, resolveOrigin } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Framing calculators",
   description:
-    "Free framing calculators for studs, plates, stairs, roof pitch, rafters, and miter cuts. Runs in the browser, with no signup.",
+    "Free framing calculators for studs, plates, stairs, roof pitch, rafters, miter cuts, and siding reveal. Runs in the browser, with no signup.",
 };
 
 export const dynamic = "force-static";
@@ -31,6 +31,11 @@ const tools = [
     href: "/calculators/miter-bevel",
     title: "Miter and bevel cut calculator",
     text: "Odd corners and crown molding: the miter saw setting, and the bevel for a nested crown cut.",
+  },
+  {
+    href: "/calculators/siding-rip-reveal",
+    title: "Siding and board rip / reveal calculator",
+    text: "Wall height, board width, and reveal or overlap, turned into full courses, a top rip, an equal reveal, and story-pole marks.",
   },
   {
     href: "/angle-pack",

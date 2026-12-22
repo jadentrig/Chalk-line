@@ -323,6 +323,7 @@ button:hover { background: var(--rust-deep); }
 .result-list dt { color: var(--muted); }
 .result-list dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
 .diagram { width: 100%; height: auto; background: var(--sheet); border: 1px solid var(--line); }
+.siding-diagram { max-width: 22rem; margin-top: 0.8rem; }
 .calc-stack { display: grid; gap: 1rem; }
 .cheat-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .cheat h3 { margin: 1.2rem 0 0.4rem; }
@@ -331,7 +332,8 @@ button:hover { background: var(--rust-deep); }
 }
 
 @media print {
-  .site-header, .site-footer, .skip, .no-print, .crumbs, .calc-form, .panel { display: none !important; }
+  .site-header, .site-footer, .skip, .no-print, .crumbs, .calc-form, .panel:not(.story-pole) { display: none !important; }
+  .story-pole { border: 0; padding: 0; }
   body { background: white; }
   .tool-page { width: 100%; }
   .cheat { break-inside: avoid; }
