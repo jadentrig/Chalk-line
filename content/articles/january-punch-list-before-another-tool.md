@@ -66,6 +66,8 @@ At the bottom of the cardboard, write the tools that actually blocked you. A bit
 
 If a line on your walk turned out to be a crack you do not understand, a roof you do not belong on, or wiring, hire it out. A punch list is how a framer keeps a job from dragging. It is not a license to become every trade before lunch. Know the edge. Then sand the door.
 
+If the walk turns up a stair, a roof pitch, or a deck corner that looks out of square, the [framing calculators](/calculators/) and the [angle pack](/angle-pack/) do that arithmetic in the browser. They do not replace a level, a tape, or the local code.
+
 ## Where the market sentence came from
 
 - [The Farnsworth Group, updated November 18, 2026](https://www.thefarnsworthgroup.com/blog/power-tools-market-trends-forecast): remodeling described as steadier than new construction, and the median age of owner-occupied U.S. homes around 44 years.

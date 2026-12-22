@@ -103,5 +103,17 @@ export async function getArticle(slug: string): Promise<Article | null> {
 }
 
 export function publicPaths(articles: Article[]): string[] {
-  return ["/", "/about", "/privacy", "/disclosure", ...articles.map((article) => `/articles/${article.slug}`)];
+  return [
+    "/",
+    "/calculators",
+    "/calculators/stud-plate-board-foot",
+    "/calculators/stair-stringer",
+    "/calculators/roof-pitch-rafter",
+    "/calculators/miter-bevel",
+    "/angle-pack",
+    "/about",
+    "/privacy",
+    "/disclosure",
+    ...articles.map((article) => `/articles/${article.slug}`),
+  ];
 }

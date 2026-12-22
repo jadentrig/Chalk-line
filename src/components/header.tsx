@@ -10,6 +10,8 @@ function normalize(value: string): string {
 
 const links = [
   ["/", "Notes"],
+  ["/calculators", "Calculators"],
+  ["/angle-pack", "Angle pack"],
   ["/about", "About"],
   ["/privacy", "Privacy"],
   ["/disclosure", "Disclosure"],
@@ -26,7 +28,11 @@ export function SiteHeader() {
         </Link>
         <nav className="nav" aria-label="Primary">
           {links.map(([href, label]) => {
-            const current = normalize(pathname ?? "") === normalize(href);
+            const path = normalize(pathname ?? "");
+            const current =
+              href === "/calculators"
+                ? path === "/calculators" || path.startsWith("/calculators/")
+                : path === normalize(href);
             return (
               <Link key={href} href={href} aria-current={current ? "page" : undefined}>
                 {label}

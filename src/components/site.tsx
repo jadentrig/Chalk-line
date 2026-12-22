@@ -19,6 +19,8 @@ export function SiteFooter() {
           links yet.
         </p>
         <div className="footer-links">
+          <Link href="/calculators">Calculators</Link>
+          <Link href="/angle-pack">Angle pack</Link>
           <Link href="/about">About</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/disclosure">Affiliate disclosure</Link>

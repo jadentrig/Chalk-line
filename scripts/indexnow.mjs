@@ -8,7 +8,19 @@ const keyLocation = `${origin}/${key}.txt`;
 
 const articleDir = path.join(process.cwd(), "content", "articles");
 const files = (await readdir(articleDir)).filter((file) => file.endsWith(".md")).sort();
-const paths = ["/", "/about/", "/privacy/", "/disclosure/", ...files.map((file) => `/articles/${file.replace(/\.md$/, "")}/`)];
+const paths = [
+  "/",
+  "/calculators/",
+  "/calculators/stud-plate-board-foot/",
+  "/calculators/stair-stringer/",
+  "/calculators/roof-pitch-rafter/",
+  "/calculators/miter-bevel/",
+  "/angle-pack/",
+  "/about/",
+  "/privacy/",
+  "/disclosure/",
+  ...files.map((file) => `/articles/${file.replace(/\.md$/, "")}/`),
+];
 const urlList = paths.map((item) => `${origin}${item}`);
 
 const response = await fetch("https://api.indexnow.org/indexnow", {

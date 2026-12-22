@@ -60,6 +60,8 @@ A 25-foot tape and a speed square are the romantic answers, and they are right o
 
 In the aisle, hold the square against a factory edge of a level or against another square. If you can see light and you cannot explain it, put it back. A speed square that is out is worse than the beat-up one on the truck, because they will trust the new one. For a tape, look at the hook. It should move, slightly, so inside and outside measurements both work. A fixed hook is a clue that you are holding a souvenir.
 
+If both tools are fine, the free [angle pack](/angle-pack/) covers a corner angle, a pitch mark, and a 3-4-5 diagonal.
+
 ## The cordless slice, with the brakes on
 
 If the photograph of their battery is in your phone, a bare tool near $100 can be the best gift in this guide. An oscillating multi-tool on their platform is the one a lot of framers use more on remodels than they admit: flushing a nail, cutting a jamb in place, trimming a shim. Bob Vila's December 16 roundup had DeWalt and Milwaukee oscillating kits at $99 and $119, which is the edge of this budget and may already have changed. A Ryobi brad nailer was listed at $99 tool-relevant pricing in that same article. A brad nailer is a finish tool. It is not a framing nailer. Do not buy it for someone whose work is studs and sheathing unless they also trim.

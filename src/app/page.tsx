@@ -32,6 +32,17 @@ export default async function HomePage() {
           <Link href="/disclosure">Affiliate disclosure</Link>.
         </p>
       </section>
+      <section className="tool-callout">
+        <h2>Framing calculators and the angle pack</h2>
+        <p>
+          Stud counts, stair stringers, roof pitch, and miter cuts, plus a free angle pack for a tape and a
+          Speed Square. No signup.
+        </p>
+        <p className="tool-links">
+          <Link href="/calculators">Open the calculators</Link>
+          <Link href="/angle-pack">Open the angle pack</Link>
+        </p>
+      </section>
       <ul className="card-list">
         {articles.map((article) => (
           <li className="card" key={article.slug}>

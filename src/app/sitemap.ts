@@ -11,7 +11,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const article = articles.find((item) => path === `/articles/${item.slug}`);
     return {
       url: origin ? absoluteUrl(path) : path,
-      lastModified: article?.updated ?? "2026-12-17",
+      lastModified:
+        article?.updated ??
+        (path.startsWith("/calculators") || path === "/angle-pack" ? "2026-12-22" : "2026-12-17"),
     };
   });
 }
