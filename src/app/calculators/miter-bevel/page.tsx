@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AffiliateBox } from "@/components/affiliate-box";
 import { Canonical } from "@/components/site";
 import { MiterCalculator } from "@/components/miter-calculator";
 
@@ -28,6 +29,7 @@ export default function MiterPage() {
         No protractor on the truck? The <Link href="/angle-pack">tape-measure angle finder</Link> gets the
         corner angle from two legs and a chord.
       </p>
+      <AffiliateBox kind="gear" />
     </main>
   );
 }

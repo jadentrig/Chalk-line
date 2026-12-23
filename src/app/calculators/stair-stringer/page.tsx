@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AffiliateBox } from "@/components/affiliate-box";
 import { Canonical } from "@/components/site";
 import { StairCalculator } from "@/components/stair-calculator";
 
@@ -24,6 +25,7 @@ export default function StairPage() {
         equal risers and draws the stringer.
       </p>
       <StairCalculator />
+      <AffiliateBox kind="gear" />
     </main>
   );
 }

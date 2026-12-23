@@ -13,7 +13,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: origin ? absoluteUrl(path) : path,
       lastModified:
         article?.updated ??
-        (path.startsWith("/calculators") || path === "/angle-pack" ? "2026-12-22" : "2026-12-17"),
+        (path === "/contact" ||
+        path === "/privacy" ||
+        path === "/disclosure" ||
+        path === "/calculators/concrete" ||
+        path === "/calculators/deck-board-spacing" ||
+        path === "/calculators/sheathing-siding-quantity"
+          ? "2026-12-23"
+          : path.startsWith("/calculators") || path === "/angle-pack"
+            ? "2026-12-22"
+            : "2026-12-17"),
     };
   });
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AffiliateBox } from "@/components/affiliate-box";
 import { Canonical, JsonLd } from "@/components/site";
 import { getArticle, getArticles } from "@/lib/articles";
 import { renderMarkdown } from "@/lib/markdown";
@@ -109,6 +110,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
           ))}
         </section>
+        <AffiliateBox kind="tools" />
         {related.length > 0 ? (
           <section className="related">
             <h2>Related notes</h2>

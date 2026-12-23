@@ -35,12 +35,14 @@ export default async function HomePage() {
       <section className="tool-callout">
         <h2>Framing calculators and the angle pack</h2>
         <p>
-          Stud counts, stair stringers, roof pitch, miter cuts, and siding reveal, plus a free angle pack
-          for a tape and a Speed Square. No signup.
+          Stud counts, stair stringers, roof pitch, miter cuts, siding reveal, concrete, deck boards, and
+          sheathing, plus a free angle pack for a tape and a Speed Square. No signup.
         </p>
         <p className="tool-links">
           <Link href="/calculators">Open the calculators</Link>
-          <Link href="/calculators/siding-rip-reveal">Siding rip and reveal</Link>
+          <Link href="/calculators/concrete">Concrete</Link>
+          <Link href="/calculators/deck-board-spacing">Deck board spacing</Link>
+          <Link href="/calculators/sheathing-siding-quantity">Sheathing and siding</Link>
           <Link href="/angle-pack">Open the angle pack</Link>
         </p>
       </section>

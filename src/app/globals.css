@@ -324,6 +324,24 @@ button:hover { background: var(--rust-deep); }
 .result-list dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
 .diagram { width: 100%; height: auto; background: var(--sheet); border: 1px solid var(--line); }
 .siding-diagram { max-width: 22rem; margin-top: 0.8rem; }
+.affiliate-box {
+  margin: 1.4rem 0 0;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  padding: 0.9rem 1rem;
+}
+.affiliate-box h2 { margin: 0.15rem 0 0.4rem; font-size: 1.2rem; }
+.affiliate-kicker {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.affiliate-box ul { margin: 0.6rem 0 0; padding-left: 1.1rem; }
+.affiliate-box li + li { margin-top: 0.35rem; }
+.affiliate-box li span { display: block; color: var(--muted); }
 .calc-stack { display: grid; gap: 1rem; }
 .cheat-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .cheat h3 { margin: 1.2rem 0 0.4rem; }

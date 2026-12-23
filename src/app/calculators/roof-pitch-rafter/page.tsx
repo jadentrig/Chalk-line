@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AffiliateBox } from "@/components/affiliate-box";
 import { Canonical } from "@/components/site";
 import { RoofCalculator } from "@/components/roof-calculator";
 
@@ -27,6 +28,7 @@ export default function RoofPage() {
       <p className="fine">
         To turn that pitch into a Speed Square mark, use the <Link href="/angle-pack">angle pack</Link>.
       </p>
+      <AffiliateBox kind="gear" />
     </main>
   );
 }

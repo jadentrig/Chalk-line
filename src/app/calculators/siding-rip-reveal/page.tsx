@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AffiliateBox } from "@/components/affiliate-box";
 import { Canonical } from "@/components/site";
 import { SidingCalculator } from "@/components/siding-calculator";
 
@@ -29,6 +30,7 @@ export default function SidingPage() {
         inches, the top course shows 5 inches, and the ripped board is 6-1/4 inches wide because of the
         1-1/4 inch lap.
       </p>
+      <AffiliateBox kind="gear" />
     </main>
   );
 }

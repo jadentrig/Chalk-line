@@ -22,6 +22,7 @@ export function SiteFooter() {
           <Link href="/calculators">Calculators</Link>
           <Link href="/angle-pack">Angle pack</Link>
           <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/disclosure">Affiliate disclosure</Link>
         </div>

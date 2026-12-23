@@ -6,7 +6,7 @@ import { absoluteUrl, resolveOrigin } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Framing calculators",
   description:
-    "Free framing calculators for studs, plates, stairs, roof pitch, rafters, miter cuts, and siding reveal. Runs in the browser, with no signup.",
+    "Free calculators for framing, siding, concrete, deck boards, and sheathing. Runs in the browser, with no signup.",
 };
 
 export const dynamic = "force-static";
@@ -36,6 +36,21 @@ const tools = [
     href: "/calculators/siding-rip-reveal",
     title: "Siding and board rip / reveal calculator",
     text: "Wall height, board width, and reveal or overlap, turned into full courses, a top rip, an equal reveal, and story-pole marks.",
+  },
+  {
+    href: "/calculators/concrete",
+    title: "Concrete volume and bag calculator",
+    text: "Slabs, footings, sonotubes, and steps, turned into cubic yards, cubic feet, and 40, 60, or 80 lb bag counts.",
+  },
+  {
+    href: "/calculators/deck-board-spacing",
+    title: "Deck board spacing and materials calculator",
+    text: "Deck size, board width, gap, and joist spacing, turned into board count, linear feet, fasteners, and the end rip.",
+  },
+  {
+    href: "/calculators/sheathing-siding-quantity",
+    title: "Sheathing and siding quantity calculator",
+    text: "Walls, gables, and openings, turned into sheathing sheets or siding squares, housewrap rolls, and nails.",
   },
   {
     href: "/angle-pack",

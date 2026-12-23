@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AffiliateBox } from "@/components/affiliate-box";
 import { Canonical } from "@/components/site";
 import { StudCalculator } from "@/components/stud-calculator";
 
@@ -27,6 +28,7 @@ export default function StudPage() {
       <p className="fine">
         Need a corner checked before the wall goes up? Use the <Link href="/angle-pack">angle pack</Link>.
       </p>
+      <AffiliateBox kind="gear" />
     </main>
   );
 }

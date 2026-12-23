@@ -1,11 +1,14 @@
 import {
+  concreteTakeoff,
   cornerMiterSawDeg,
   crownCompound,
+  deckBoardTakeoff,
   diagonalInches,
   formatFeetInchesSixteenths,
   pitchAngleDeg,
   roofRafter,
   round,
+  sheathingTakeoff,
   sidingLayout,
   stairStringer,
   studTakeoff,
@@ -123,6 +126,97 @@ if (!wideRevealRejected) errors.push("lap reveal wider than the board should be 
 const gapBoards = sidingLayout({ wallInches: 96, boardWidthIn: 5.5, revealIn: 5.75, lap: false });
 near(gapBoards.overlapIn, -0.25, 0.0001, "nickel gap");
 if (gapBoards.lapWarning) errors.push("gap boards should not use the lap warning");
+
+const slab = concreteTakeoff({
+  shape: "slab",
+  quantity: 1,
+  wastePct: 10,
+  lengthFt: 10,
+  widthFt: 10,
+  thicknessIn: 4,
+});
+near(slab.cubicFeet, 100 * (4 / 12), 0.0001, "10x10 slab at 4 inches");
+near(slab.cubicYards, (100 * (4 / 12)) / 27, 0.0001, "slab cubic yards");
+near(slab.cubicFeetWithWaste, 100 * (4 / 12) * 1.1, 0.0001, "slab with 10 percent waste");
+if (slab.bags80 !== Math.ceil((100 * (4 / 12) * 1.1) / 0.6 - 1e-9)) {
+  errors.push(`80 lb bags ${slab.bags80}`);
+}
+if (slab.bags60 !== Math.ceil((100 * (4 / 12) * 1.1) / 0.45 - 1e-9)) {
+  errors.push(`60 lb bags ${slab.bags60}`);
+}
+if (slab.bags40 !== Math.ceil((100 * (4 / 12) * 1.1) / 0.3 - 1e-9)) {
+  errors.push(`40 lb bags ${slab.bags40}`);
+}
+const tube = concreteTakeoff({
+  shape: "column",
+  quantity: 1,
+  wastePct: 0,
+  diameterIn: 12,
+  heightFt: 4,
+});
+near(tube.cubicFeet, Math.PI * 0.5 * 0.5 * 4, 0.0001, "12 inch sonotube 4 feet tall");
+const concreteSteps = concreteTakeoff({
+  shape: "steps",
+  quantity: 1,
+  wastePct: 0,
+  widthFt: 4,
+  steps: 3,
+  treadIn: 11,
+  riserIn: 7,
+});
+near(concreteSteps.cubicFeet, 4 * (11 / 12) * (7 / 12) * 6, 0.0001, "three solid steps");
+
+const deck = deckBoardTakeoff({
+  widthIn: 144,
+  lengthIn: 192,
+  boardWidthIn: 5.5,
+  gapIn: 0.125,
+  joistSpacingIn: 16,
+  wastePct: 10,
+  boardLengthIn: 192,
+});
+if (deck.boardsAcross !== 26) errors.push(`deck boards across ${deck.boardsAcross}`);
+near(deck.endRipIn, 3.375, 0.0001, "deck end rip");
+near(deck.linearFeet, 416, 0.0001, "deck linear feet");
+near(deck.linearFeetWithWaste, 457.6, 0.0001, "deck linear feet with waste");
+if (deck.joists !== 13) errors.push(`deck joists ${deck.joists}`);
+if (deck.hiddenClips !== 325) errors.push(`hidden clips ${deck.hiddenClips}`);
+if (deck.boardsWithWaste !== 29) errors.push(`deck boards with waste ${deck.boardsWithWaste}`);
+
+const sheathing = sheathingTakeoff({
+  wallLengthFt: 40,
+  wallHeightFt: 8,
+  gableCount: 1,
+  gableWidthFt: 24,
+  gableRiseFt: 6,
+  openingSqFt: 45,
+  wastePct: 10,
+  mode: "sheets",
+  sheetSqFt: 32,
+  rollSqFt: 900,
+});
+near(sheathing.wallSqFt, 320, 0.0001, "wall area");
+near(sheathing.gableSqFt, 72, 0.0001, "gable area");
+near(sheathing.netSqFt, 347, 0.0001, "net sheathing area");
+near(sheathing.withWasteSqFt, 381.7, 0.0001, "sheathing with waste");
+if (sheathing.sheets !== 12) errors.push(`sheets ${sheathing.sheets}`);
+if (sheathing.rolls !== 1) errors.push(`housewrap rolls ${sheathing.rolls}`);
+if (sheathing.nails !== 768) errors.push(`sheathing nails ${sheathing.nails}`);
+const sidingQty = sheathingTakeoff({
+  wallLengthFt: 40,
+  wallHeightFt: 8,
+  gableCount: 1,
+  gableWidthFt: 24,
+  gableRiseFt: 6,
+  openingSqFt: 45,
+  wastePct: 10,
+  mode: "siding",
+  sheetSqFt: 32,
+  rollSqFt: 900,
+});
+near(sidingQty.squares, 3.817, 0.0001, "siding squares");
+if (sidingQty.squaresToBuy !== 4) errors.push(`siding squares to buy ${sidingQty.squaresToBuy}`);
+if (sidingQty.nails !== Math.ceil(3.817 * 260 - 1e-9)) errors.push(`siding nails ${sidingQty.nails}`);
 
 function toDegCheck(radians) {
   return (radians * 180) / Math.PI;
